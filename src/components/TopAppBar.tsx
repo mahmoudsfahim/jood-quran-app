@@ -53,7 +53,7 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
         </div>
 
         {/* Left side: White outline icons (Palette, Bookmarks, Night mode, Settings, Font size) */}
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        <div className="flex items-center gap-0.5 sm:gap-1.5">
           {/* Palette / Design Themes Modal button */}
           {onOpenThemeModal && (
             <button

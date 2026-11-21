@@ -177,7 +177,7 @@ export const JoodLogo: React.FC<JoodLogoProps> = ({
 
         {/* Platform Purpose Subtitle */}
         {showSubtitle && (
-          <p className={`${currentSize.sub} font-sans ${subClasses} mt-1 leading-tight tracking-wide`}>
+          <p className={`${currentSize.sub} font-sans ${subClasses} mt-0.5 leading-tight tracking-wide hidden xs:block`}>
             منصة إتقان القرآن وأحكام التجويد
           </p>
         )}

@@ -38,6 +38,25 @@ export interface AyahTafseerResult {
   edition: string;
 }
 
+export interface QuranSearchResult {
+  surahNumber: number;
+  surahName: string;
+  ayahNumber: number;
+  textUthmani: string;
+  pageNumber: number;
+  juzNumber: number;
+}
+
+export const normalizeArabicSearch = (text: string) => {
+  return text
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+    .toLowerCase()
+    .trim();
+};
+
 export interface QuranDataProvider {
   getSurahMeta(surahNumber: number): SurahMeta | undefined;
   getAyahs(surahNumber: number): Promise<Ayah[]>;
@@ -46,6 +65,7 @@ export interface QuranDataProvider {
   getSurahFirstPage(surahNumber: number): number;
   getPageForAyah(surahNumber: number, ayahNumber: number): Promise<number>;
   getAyahTafseer(surahNumber: number, ayahNumber: number): Promise<AyahTafseerResult>;
+  searchQuran(query: string): Promise<QuranSearchResult[]>;
 }
 
 class QuranApiService implements QuranDataProvider {
@@ -324,6 +344,74 @@ class QuranApiService implements QuranDataProvider {
       text: 'يتعذر جلب التفسير حالياً لعدم توفر اتصال بالشبكة، يرجى التحقق من اتصال الإنترنت.',
       edition: 'التفسير الميسر'
     };
+  }
+
+  async searchQuran(query: string): Promise<QuranSearchResult[]> {
+    const trimmed = query.trim();
+    if (!trimmed || trimmed.length < 2) return [];
+
+    const normQuery = normalizeArabicSearch(trimmed);
+    const results: QuranSearchResult[] = [];
+    const seenKeys = new Set<string>();
+
+    // 1. Search in offline loaded surahs
+    for (const [surahNumStr, ayahs] of Object.entries(OFFLINE_SURAHS_AYAHS)) {
+      const sNum = parseInt(surahNumStr);
+      const meta = this.getSurahMeta(sNum);
+      for (const a of ayahs) {
+        const simple = normalizeArabicSearch(a.textSimple || a.textUthmani);
+        if (simple.includes(normQuery)) {
+          const key = `${sNum}:${a.numberInSurah}`;
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            results.push({
+              surahNumber: sNum,
+              surahName: meta?.name || `سورة ${sNum}`,
+              ayahNumber: a.numberInSurah,
+              textUthmani: a.textUthmani,
+              pageNumber: a.page || meta?.pageNumber || 1,
+              juzNumber: a.juz || meta?.juzNumber || 1
+            });
+          }
+        }
+      }
+    }
+
+    // 2. Query AlQuran Cloud Search API across all 6,236 Ayahs
+    try {
+      const res = await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(trimmed)}/all/quran-uthmani`);
+      if (res.ok) {
+        const json = await res.json();
+        if (json.data && Array.isArray(json.data.matches)) {
+          for (const match of json.data.matches.slice(0, 40)) {
+            const sNum = match.surah?.number;
+            const aNum = match.numberInSurah;
+            const key = `${sNum}:${aNum}`;
+            if (!seenKeys.has(key)) {
+              seenKeys.add(key);
+              const meta = this.getSurahMeta(sNum);
+              let page = meta?.pageNumber || 1;
+              const cacheKey = `${sNum}:${aNum}`;
+              if (this.ayahPageMap.has(cacheKey)) {
+                page = this.ayahPageMap.get(cacheKey)!;
+              }
+              results.push({
+                surahNumber: sNum,
+                surahName: meta?.name || match.surah?.name?.replace(/^سُورَةُ\s+/, '') || `سورة ${sNum}`,
+                ayahNumber: aNum,
+                textUthmani: match.text,
+                pageNumber: page,
+                juzNumber: meta?.juzNumber || 1
+              });
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('AlQuran Cloud Search offline/failed', e);
+    }
+
+    return results;
   }
 }
 

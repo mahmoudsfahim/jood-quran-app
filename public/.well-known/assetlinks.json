@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.vercel.jood_app_flame.twa",
+    "sha256_cert_fingerprints": ["BD:EC:B4:06:FC:C0:C5:52:EB:7C:5D:C5:53:F7:49:39:05:0F:D1:8C:6A:DF:99:C9:48:F9:4E:26:FF:61:D3:99"]
+  }
+}]

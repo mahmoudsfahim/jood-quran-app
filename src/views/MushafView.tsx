@@ -9,6 +9,8 @@ import { TajweedVerseRenderer } from '../services/tajweedParser';
 import { TajweedLegendModal } from '../components/TajweedLegendModal';
 import { AyahCopyModal, AyahCopyTarget } from '../components/AyahCopyModal';
 import { TafseerModal, TafseerTarget } from '../components/TafseerModal';
+import { QuranSearchModal } from '../components/QuranSearchModal';
+import { QuranSearchResult } from '../services/quranApi';
 import { IslamicStarBadge } from '../components/IslamicStarBadge';
 import {
   Play,
@@ -69,6 +71,7 @@ export const MushafView: React.FC<MushafViewProps> = ({
   const [selectedAyah, setSelectedAyah] = useState<SelectedAyahTarget | null>(null);
   const [copyTarget, setCopyTarget] = useState<AyahCopyTarget | null>(null);
   const [tafseerTarget, setTafseerTarget] = useState<TafseerTarget | null>(null);
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
   const [maskingMode, setMaskingMode] = useState<'none' | 'first_word' | 'all'>('none');
   const [revealedWordsMap, setRevealedWordsMap] = useState<Record<string, Set<number>>>({});
   const [playerState, setPlayerState] = useState<AudioPlaybackState>(audioPlayerService.getState());
@@ -109,6 +112,11 @@ export const MushafView: React.FC<MushafViewProps> = ({
         setIsSurahDropdownOpen(false);
         setIsJuzDropdownOpen(false);
         setIsReciterDropdownOpen(false);
+        setIsSearchModalOpen(false);
+      }
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setIsSearchModalOpen(prev => !prev);
       }
     };
 
@@ -298,12 +306,34 @@ export const MushafView: React.FC<MushafViewProps> = ({
     setBookmarkedMap(prev => ({ ...prev, [key]: res }));
   };
 
-  // Font size classes for continuous Quran text
+  // Font size classes for continuous Quran text - Responsive mobile-first scaling
   const fontClass = {
-    normal: 'text-2xl sm:text-3xl leading-[3.4rem] sm:leading-[4.2rem]',
-    large: 'text-3xl sm:text-4xl leading-[4.2rem] sm:leading-[5.0rem]',
-    xlarge: 'text-4xl sm:text-5xl leading-[5.0rem] sm:leading-[5.8rem]'
+    normal: 'text-xl sm:text-2xl md:text-3xl leading-[2.7rem] sm:leading-[3.4rem] md:leading-[4.2rem]',
+    large: 'text-2xl sm:text-3xl md:text-4xl leading-[3.1rem] sm:leading-[3.9rem] md:leading-[4.7rem]',
+    xlarge: 'text-3xl sm:text-4xl md:text-5xl leading-[3.7rem] sm:leading-[4.5rem] md:leading-[5.3rem]'
   }[fontSize];
+
+  const handleSelectSearchResult = async (res: QuranSearchResult) => {
+    setIsSearchModalOpen(false);
+    let targetPage = res.pageNumber;
+    if (!targetPage || targetPage < 1) {
+      targetPage = await quranApi.getPageForAyah(res.surahNumber, res.ayahNumber);
+    }
+    setCurrentPageNumber(targetPage);
+    setSelectedAyah({
+      surahNumber: res.surahNumber,
+      ayahNumber: res.ayahNumber,
+      surahName: res.surahName,
+      textUthmani: res.textUthmani,
+      textTajweed: res.textUthmani
+    });
+    setTimeout(() => {
+      const el = document.getElementById(`ayah-${res.surahNumber}-${res.ayahNumber}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 350);
+  };
 
   // Quran font family classes
   const quranFontFamilyClass = {
@@ -387,84 +417,86 @@ export const MushafView: React.FC<MushafViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6 animate-fadeIn max-w-4xl mx-auto pb-32 select-none">
-      {/* Top Mushaf Controls Bar (Navigation, Surah/Page Picker, Tajweed Toggle) */}
-      <div className="p-3.5 sm:p-4 rounded-[22px] bg-[#FAF8F2] dark:bg-[#25211B] border border-[#DDD1B4] dark:border-[#3B342B] shadow-xs flex flex-wrap items-center justify-between gap-3">
-        {/* Navigation Buttons */}
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={handlePrevPage}
-            disabled={currentPageNumber <= 1}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold text-[#2A241A] dark:text-[#F4EEDF] hover:bg-[#F6EED8] dark:hover:bg-[#342D24] disabled:opacity-30 transition-colors"
-            title="الصفحة السابقة"
-          >
-            <ChevronRight className="w-4 h-4 text-[#85622C] dark:text-[#DFCA8E]" />
-            السابقة
-          </button>
+      {/* Top Mushaf Controls Bar (Navigation, Search, Surah/Page Picker, Tajweed Toggle) */}
+      <div className="p-2.5 sm:p-4 rounded-2xl sm:rounded-[22px] bg-[#FAF8F2] dark:bg-[#25211B] border border-[#DDD1B4] dark:border-[#3B342B] shadow-xs space-y-2.5">
+        {/* Row 1: Page Navigation + Big Quran Search Button */}
+        <div className="flex items-center justify-between gap-2">
+          {/* Navigation Buttons */}
+          <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+            <button
+              onClick={handlePrevPage}
+              disabled={currentPageNumber <= 1}
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-[#2A241A] dark:text-[#F4EEDF] bg-white dark:bg-[#1E1B16] border border-[#DDD1B4] dark:border-[#3B342B] hover:bg-[#F6EED8] dark:hover:bg-[#342D24] disabled:opacity-30 transition-all cursor-pointer shadow-2xs"
+              title="الصفحة السابقة"
+            >
+              <ChevronRight className="w-4 h-4 text-[#85622C] dark:text-[#DFCA8E]" />
+              <span className="hidden xs:inline">السابقة</span>
+            </button>
 
-          {/* Direct Page Input / Selector */}
-          <div className="flex items-center gap-1.5 bg-[#FAF6EE] dark:bg-[#1E1B16] px-3 py-1 rounded-full border border-[#DDD1B4] dark:border-[#3B342B] text-xs font-mono font-bold">
-            <span className="text-gray-500 dark:text-gray-400">ص</span>
-            <input
-              type="number"
-              min={1}
-              max={604}
-              value={currentPageNumber}
-              onChange={(e) => {
-                const val = parseInt(e.target.value);
-                if (!isNaN(val) && val >= 1 && val <= 604) {
-                  setCurrentPageNumber(val);
-                }
-              }}
-              className="w-12 text-center bg-transparent focus:outline-none text-[#85622C] dark:text-[#DFCA8E]"
-            />
-            <span className="text-gray-400">/ 604</span>
+            {/* Direct Page Input / Selector */}
+            <div className="flex items-center gap-1 bg-white dark:bg-[#1E1B16] px-2.5 py-1 rounded-xl border border-[#DDD1B4] dark:border-[#3B342B] text-xs font-mono font-bold shadow-2xs">
+              <span className="text-gray-500 dark:text-gray-400 text-[11px]">ص</span>
+              <input
+                type="number"
+                min={1}
+                max={604}
+                value={currentPageNumber}
+                onChange={(e) => {
+                  const val = parseInt(e.target.value);
+                  if (!isNaN(val) && val >= 1 && val <= 604) {
+                    setCurrentPageNumber(val);
+                  }
+                }}
+                className="w-10 text-center bg-transparent focus:outline-none text-[#85622C] dark:text-[#DFCA8E] font-bold"
+              />
+              <span className="text-gray-400 text-[11px]">/ 604</span>
+            </div>
+
+            <button
+              onClick={handleNextPage}
+              disabled={currentPageNumber >= 604}
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-[#2A241A] dark:text-[#F4EEDF] bg-white dark:bg-[#1E1B16] border border-[#DDD1B4] dark:border-[#3B342B] hover:bg-[#F6EED8] dark:hover:bg-[#342D24] disabled:opacity-30 transition-all cursor-pointer shadow-2xs"
+              title="الصفحة التالية"
+            >
+              <span className="hidden xs:inline">التالية</span>
+              <ChevronLeft className="w-4 h-4 text-[#85622C] dark:text-[#DFCA8E]" />
+            </button>
           </div>
 
+          {/* Prominent Ayah & Surah Search Trigger */}
           <button
-            onClick={handleNextPage}
-            disabled={currentPageNumber >= 604}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold text-[#2A241A] dark:text-[#F4EEDF] hover:bg-[#F6EED8] dark:hover:bg-[#342D24] disabled:opacity-30 transition-colors"
-            title="الصفحة التالية"
+            onClick={() => setIsSearchModalOpen(true)}
+            className="flex-1 max-w-[240px] sm:max-w-xs flex items-center justify-between px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#E8DAB2]/70 to-white dark:from-[#2F271D] dark:to-[#1E1B16] border border-[#C59B4B] hover:border-[#85622C] text-[#2A241A] dark:text-[#F4EEDF] shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+            title="البحث في آيات وسور وصفحات القرآن الكريم"
           >
-            التالية
-            <ChevronLeft className="w-4 h-4 text-[#85622C] dark:text-[#DFCA8E]" />
+            <div className="flex items-center gap-1.5 truncate">
+              <Search className="w-3.5 h-3.5 text-[#85622C] dark:text-[#DFCA8E] flex-shrink-0" />
+              <span className="text-xs font-bold truncate">بحث في الآيات...</span>
+            </div>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono bg-white/80 dark:bg-black/30 rounded border border-[#C59B4B]/40 text-[#85622C] dark:text-[#DFCA8E]">
+              Ctrl+K
+            </kbd>
           </button>
         </div>
 
-        {/* Surah Quick Jump Dropdown */}
-        <div className="flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-[#85622C] dark:text-[#DFCA8E] hidden sm:block" />
-          <select
-            value={pageData?.surahs[0]?.number || 1}
-            onChange={(e) => handleSelectSurahJump(Number(e.target.value))}
-            className="text-xs sm:text-sm font-bold bg-[#FAF6EE] dark:bg-[#1E1B16] text-[#2A241A] dark:text-[#F4EEDF] focus:outline-none cursor-pointer py-1.5 px-3 rounded-full border border-[#DDD1B4] dark:border-[#3B342B]"
-          >
-            {SURAHS_LIST.map((s) => (
-              <option key={s.number} value={s.number} className="bg-[#FAF8F2] dark:bg-[#25211B]">
-                سورة {s.name} (ص {s.pageNumber})
-              </option>
-            ))}
-          </select>
-        </div>
+        {/* Row 2: Scrollable / Wrapping Tools for Mobile & Desktop */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5 scrollbar-none text-xs">
+          {/* Surah Quick Jump Dropdown */}
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <select
+              value={pageData?.surahs[0]?.number || 1}
+              onChange={(e) => handleSelectSurahJump(Number(e.target.value))}
+              className="text-xs font-bold bg-white dark:bg-[#1E1B16] text-[#2A241A] dark:text-[#F4EEDF] focus:outline-none cursor-pointer py-1.5 px-2.5 rounded-xl border border-[#DDD1B4] dark:border-[#3B342B] shadow-2xs"
+            >
+              {SURAHS_LIST.map((s) => (
+                <option key={s.number} value={s.number} className="bg-[#FAF8F2] dark:bg-[#25211B]">
+                  سورة {s.name} (ص {s.pageNumber})
+                </option>
+              ))}
+            </select>
+          </div>
 
-        {/* Quran Font Selector */}
-        <div className="flex items-center gap-1.5">
-          <Type className="w-3.5 h-3.5 text-[#85622C] dark:text-[#DFCA8E]" />
-          <select
-            value={quranFont}
-            onChange={(e) => handleFontChange(e.target.value as QuranFontFamily)}
-            className="text-xs font-bold bg-[#FAF6EE] dark:bg-[#1E1B16] text-[#2A241A] dark:text-[#F4EEDF] focus:outline-none cursor-pointer py-1.5 px-2.5 rounded-full border border-[#DDD1B4] dark:border-[#3B342B]"
-            title="اختيار خط كتابة المصحف الشريف"
-          >
-            <option value="kfgqpc">مصحف المدينة (مجمع الملك فهد)</option>
-            <option value="amiri">المصحف الأميري (بولاق)</option>
-            <option value="scheherazade">خط شهرزاد الجديد</option>
-            <option value="noto">خط النسخ القرآني</option>
-          </select>
-        </div>
-
-        {/* Memorization Masking Mode (وضع طمس واختبار الحفظ) */}
-        <div className="flex items-center gap-1.5">
+          {/* Memorization Masking Mode */}
           <button
             onClick={() => {
               setMaskingMode(prev => {
@@ -474,12 +506,12 @@ export const MushafView: React.FC<MushafViewProps> = ({
               });
               setRevealedWordsMap({});
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex-shrink-0 shadow-2xs ${
               maskingMode !== 'none'
-                ? 'bg-[#85622C] text-white shadow-xs ring-1 ring-[#DFCA8E]/60'
-                : 'bg-[#FAF6EE] dark:bg-[#1E1B16] text-gray-700 dark:text-gray-300 border border-[#DDD1B4] dark:border-[#3B342B] hover:bg-[#F6EED8]'
+                ? 'bg-[#85622C] text-white ring-1 ring-[#DFCA8E]/60'
+                : 'bg-white dark:bg-[#1E1B16] text-gray-700 dark:text-gray-300 border border-[#DDD1B4] dark:border-[#3B342B] hover:bg-[#F6EED8]'
             }`}
-            title="انقر للتبديل بين: العرض العادي، إبقاء أول كلمة فقط من كل آية، أو إخفاء كامل الآيات لاختبار الحفظ (انقر على الكلمة لكشفها)"
+            title="انقر لتشغيل وضع اختبار الحفظ البصري بطمس الكلمات"
           >
             {maskingMode === 'none' ? (
               <Eye className="w-3.5 h-3.5" />
@@ -490,31 +522,45 @@ export const MushafView: React.FC<MushafViewProps> = ({
               {maskingMode === 'none'
                 ? 'اختبار الحفظ'
                 : maskingMode === 'first_word'
-                ? 'إخفاء (أول كلمة ظاهرة)'
-                : 'طمس كامل الآيات'}
+                ? 'إخفاء (أول كلمة)'
+                : 'طمس كامل'}
             </span>
           </button>
-        </div>
 
-        {/* Tajweed Color Mode Toggle & Guide Button */}
-        <div className="flex items-center gap-2">
+          {/* Tajweed Color Mode Toggle */}
           <button
             onClick={() => setIsTajweedColorEnabled(!isTajweedColorEnabled)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex-shrink-0 shadow-2xs ${
               isTajweedColorEnabled
-                ? 'bg-[#85622C] text-white shadow-xs'
-                : 'bg-[#FAF6EE] dark:bg-[#1E1B16] text-gray-600 dark:text-gray-300 border border-[#DDD1B4] dark:border-[#3B342B]'
+                ? 'bg-[#85622C] text-white'
+                : 'bg-white dark:bg-[#1E1B16] text-gray-600 dark:text-gray-300 border border-[#DDD1B4] dark:border-[#3B342B]'
             }`}
             title="تفعيل أو تعطيل تلوين أحكام التجويد"
           >
             <Palette className="w-3.5 h-3.5" />
-            <span>التجويد الملون</span>
+            <span>التجويد</span>
           </button>
 
+          {/* Quran Font Selector */}
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <select
+              value={quranFont}
+              onChange={(e) => handleFontChange(e.target.value as QuranFontFamily)}
+              className="text-xs font-bold bg-white dark:bg-[#1E1B16] text-[#2A241A] dark:text-[#F4EEDF] focus:outline-none cursor-pointer py-1.5 px-2 rounded-xl border border-[#DDD1B4] dark:border-[#3B342B] shadow-2xs"
+              title="اختيار خط كتابة المصحف الشريف"
+            >
+              <option value="kfgqpc">خط المدينة</option>
+              <option value="amiri">خط أميري</option>
+              <option value="scheherazade">شهرزاد</option>
+              <option value="noto">نسخ</option>
+            </select>
+          </div>
+
+          {/* Tajweed Legend Modal Trigger */}
           <button
             onClick={() => setIsLegendOpen(true)}
-            className="p-1.5 rounded-full bg-[#FAF6EE] dark:bg-[#1E1B16] border border-[#DDD1B4] dark:border-[#3B342B] text-[#85622C] dark:text-[#DFCA8E] hover:bg-[#F6EED8] transition-colors"
-            title="دليل ألوان التجويد"
+            className="p-1.5 rounded-xl bg-white dark:bg-[#1E1B16] border border-[#DDD1B4] dark:border-[#3B342B] text-[#85622C] dark:text-[#DFCA8E] hover:bg-[#F6EED8] transition-colors flex-shrink-0 shadow-2xs"
+            title="دليل ألوان أحكام التجويد"
           >
             <Sparkles className="w-4 h-4" />
           </button>
@@ -525,7 +571,7 @@ export const MushafView: React.FC<MushafViewProps> = ({
       <div className="hidden sm:flex items-center justify-between px-3.5 py-1.5 text-[11px] text-gray-500 dark:text-gray-400 bg-[#FAF8F2]/80 dark:bg-[#25211B]/80 rounded-xl border border-[#DDD1B4]/50 dark:border-[#3B342B]/50 select-none">
         <div className="flex items-center gap-1.5">
           <Keyboard className="w-3.5 h-3.5 text-[#85622C] dark:text-[#DFCA8E]" />
-          <span>تقليب الصفحات بالأسهم: <strong>(←)</strong> التالية ، <strong>(→)</strong> السابقة</span>
+          <span>تقليب الصفحات بالأسهم: <strong>(←)</strong> التالية ، <strong>(→)</strong> السابقة • أو اضغط <strong>Ctrl+K</strong> للبحث في الآيات</span>
         </div>
         <div className="font-medium text-[#85622C] dark:text-[#DFCA8E]">
           الخط القرآني: {getFontDisplayName(quranFont)}
@@ -535,9 +581,9 @@ export const MushafView: React.FC<MushafViewProps> = ({
       {/* ========================================================
           AUTHENTIC QURAN PAGE CONTAINER (مصحف المدينة - صفحة متصلة)
           ======================================================== */}
-      <div className="relative rounded-[28px] bg-[#FAF8F2] dark:bg-[#1C1813] border-3 border-[#DDD1B4] dark:border-[#3B342B] shadow-md p-4 sm:p-8 md:p-10 transition-colors">
+      <div className="relative rounded-[20px] sm:rounded-[28px] bg-[#FAF8F2] dark:bg-[#1C1813] border-2 sm:border-3 border-[#DDD1B4] dark:border-[#3B342B] shadow-md p-2 sm:p-6 md:p-8 transition-colors">
         {/* Inner Golden Margin Frame */}
-        <div className="border border-[#DDD1B4]/70 dark:border-[#3B342B]/80 rounded-[20px] p-3.5 sm:p-6 md:p-8 relative min-h-[500px] flex flex-col justify-between">
+        <div className="border border-[#DDD1B4]/70 dark:border-[#3B342B]/80 rounded-[14px] sm:rounded-[20px] p-2.5 sm:p-5 md:p-7 relative min-h-[480px] flex flex-col justify-between">
           
           {/* Top Page Header (رأس الصفحة) with Interactive Dropdowns for Surah and Juz */}
           <div className="pb-3 mb-4 border-b border-[#DDD1B4]/60 dark:border-[#3B342B] flex items-center justify-between text-xs sm:text-sm font-semibold text-[#85622C] dark:text-[#DFCA8E] relative z-30">
@@ -748,7 +794,7 @@ export const MushafView: React.FC<MushafViewProps> = ({
 
                     {/* Continuous Quran Text of the Page with Tajweed Colors */}
                     <div
-                      className={`${quranFontFamilyClass} text-justify leading-loose text-[#2A241A] dark:text-[#F4EEDF] ${fontClass}`}
+                      className={`${quranFontFamilyClass} text-justify text-[#2A241A] dark:text-[#F4EEDF] ${fontClass} break-words`}
                       style={{ textAlignLast: 'center' }}
                     >
                       {group.ayahs.map((ayah) => {
@@ -1271,6 +1317,14 @@ export const MushafView: React.FC<MushafViewProps> = ({
       <TajweedLegendModal
         isOpen={isLegendOpen}
         onClose={() => setIsLegendOpen(false)}
+      />
+
+      {/* Quran Live Ayah & Surah Search Modal */}
+      <QuranSearchModal
+        isOpen={isSearchModalOpen}
+        onClose={() => setIsSearchModalOpen(false)}
+        onSelectResult={handleSelectSearchResult}
+        onJumpToPage={(p) => setCurrentPageNumber(p)}
       />
     </div>
   );
