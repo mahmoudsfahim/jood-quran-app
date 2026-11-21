@@ -1,0 +1,39 @@
+{
+  "name": "جود | منصة تسميع القرآن الكريم وأحكام التجويد",
+  "short_name": "جود",
+  "description": "منصة التسميع الغيبي الذكي للقرآن الكريم مع التصحيح التلقائي لمخارج الحروف وأحكام التجويد ومصحف التجويد الملون.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#85622C",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

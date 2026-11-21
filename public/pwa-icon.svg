@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Rounded Background Container -->
+  <rect width="512" height="512" rx="112" fill="#85622C"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" stroke="#C59B4B" stroke-width="4" stroke-opacity="0.4"/>
+  
+  <!-- Outer Islamic 8-Pointed Star Geometrics -->
+  <g transform="translate(256, 230)" stroke="#DFCA8E" stroke-width="2.5" opacity="0.35" fill="none">
+    <circle r="140" stroke-dasharray="6 6"/>
+    <rect x="-100" y="-100" width="200" height="200" rx="16"/>
+    <rect x="-100" y="-100" width="200" height="200" rx="16" transform="rotate(45)"/>
+  </g>
+
+  <!-- Open Quran Book Illustration -->
+  <g transform="translate(256, 245)">
+    <!-- Book Shadow -->
+    <path d="M-130 65 Q 0 85 130 65 Q 0 100 -130 65 Z" fill="#4B3310" opacity="0.4"/>
+
+    <!-- Left Page -->
+    <path d="M-10 60 C -60 45 -120 48 -140 20 C -140 -50 -140 -80 -140 -80 C -120 -60 -60 -55 -10 -40 Z" fill="#FAF6EE" stroke="#C59B4B" stroke-width="3"/>
+    
+    <!-- Right Page -->
+    <path d="M10 60 C 60 45 120 48 140 20 C 140 -50 140 -80 140 -80 C 120 -60 60 -55 10 -40 Z" fill="#F6F0DF" stroke="#C59B4B" stroke-width="3"/>
+    
+    <!-- Quran Spine & Ribbon -->
+    <path d="M0 -45 L0 68" stroke="#85622C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 68 C 10 95 -15 110 0 130" stroke="#C59B4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Decorative Quran Lines on Pages -->
+    <line x1="-120" y1="-50" x2="-30" y2="-38" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="-120" y1="-25" x2="-30" y2="-13" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="-120" y1="0" x2="-30" y2="12" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="-120" y1="25" x2="-45" y2="35" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+    <line x1="30" y1="-38" x2="120" y2="-50" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="30" y1="-13" x2="120" y2="-25" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="30" y1="12" x2="120" y2="0" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="45" y1="35" x2="120" y2="25" stroke="#85622C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Golden Calligraphic App Title "جود" -->
+  <text x="256" y="445" font-family="'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif" font-weight="800" font-size="64" fill="#FAF6EE" text-anchor="middle" letter-spacing="4">جُــود</text>
+  <circle cx="256" cy="468" r="4" fill="#DFCA8E"/>
+</svg>

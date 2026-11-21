@@ -1,0 +1,471 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ========================================================
+     1. COLOR PALETTES (الهويات البصرية واللونية للتطبيق)
+     ======================================================== */
+
+  /* 1.1 الزمردي الملكي (Royal Emerald & Gold) - الافتراضي */
+  :root,
+  html.palette-emerald {
+    --theme-primary: #0D3B2E;
+    --theme-primary-dark: #07281F;
+    --theme-primary-light: #165643;
+    --theme-accent: #C59B4B;
+    --theme-accent-light: #DFCA8E;
+    --theme-header-bg: #0D3B2E;
+    --theme-header-border: #08291F;
+    --theme-floating-bg: #0D3B2E;
+    --theme-floating-border: #08291F;
+    --theme-ring: rgba(13, 59, 46, 0.25);
+  }
+
+  /* 1.2 الذهب الأندلسي التراثي (Heritage Andalusian Gold) */
+  html.palette-gold {
+    --theme-primary: #85622C;
+    --theme-primary-dark: #6F4F1E;
+    --theme-primary-light: #9E783A;
+    --theme-accent: #C59B4B;
+    --theme-accent-light: #DFCA8E;
+    --theme-header-bg: #85622C;
+    --theme-header-border: #6F4F1E;
+    --theme-floating-bg: #85622C;
+    --theme-floating-border: #6F4F1E;
+    --theme-ring: rgba(133, 98, 44, 0.25);
+  }
+
+  /* 1.3 الكحلي الملكي المذهب (Royal Navy & Sand Gold) */
+  html.palette-navy {
+    --theme-primary: #0F2038;
+    --theme-primary-dark: #091628;
+    --theme-primary-light: #1C3860;
+    --theme-accent: #C9A84E;
+    --theme-accent-light: #E4CF89;
+    --theme-header-bg: #0F2038;
+    --theme-header-border: #091628;
+    --theme-floating-bg: #0F2038;
+    --theme-floating-border: #091628;
+    --theme-ring: rgba(15, 32, 56, 0.25);
+  }
+
+  /* 1.4 العصري الهادئ النقي (Modern Minimalist Charcoal) */
+  html.palette-modern {
+    --theme-primary: #1E293B;
+    --theme-primary-dark: #0F172A;
+    --theme-primary-light: #334155;
+    --theme-accent: #0284C7;
+    --theme-accent-light: #38BDF8;
+    --theme-header-bg: #1E293B;
+    --theme-header-border: #0F172A;
+    --theme-floating-bg: #1E293B;
+    --theme-floating-border: #0F172A;
+    --theme-ring: rgba(30, 41, 59, 0.25);
+  }
+
+  /* ========================================================
+     2. BACKGROUND LIGHTING MODES (أوضاع الإضاءة والقراءة)
+     ======================================================== */
+
+  /* 2.1 THEME 1: WARM CREAM (الوضع الورقي الكريمي) */
+  :root,
+  html.theme-cream {
+    --bg-main: #FAF6EE;
+    --bg-surface: #F6F0DF;
+    --bg-card: #FAF8F2;
+    --bg-card-hover: #F6EED8;
+    --text-main: #2A241A;
+    --text-muted: #786C5A;
+    --border-color: #DDD1B4;
+    --tan-container: #E8DAB2;
+    --tan-container-text: #5A4215;
+    --highlight-bg: #F6EED8;
+    --highlight-text: #6F4F1E;
+    color-scheme: light;
+  }
+
+  html.palette-emerald.theme-cream {
+    --bg-main: #FAF8F2;
+    --bg-surface: #F2ECE0;
+    --bg-card: #FAF8F2;
+    --border-color: #D8CEB8;
+    --highlight-bg: #E7F3EE;
+    --highlight-text: #0D3B2E;
+  }
+
+  html.palette-navy.theme-cream {
+    --bg-main: #F7F9FC;
+    --bg-surface: #EEF2F7;
+    --bg-card: #FFFFFF;
+    --border-color: #CBD5E1;
+    --highlight-bg: #E8EEF6;
+    --highlight-text: #0F2038;
+  }
+
+  /* 2.2 THEME 2: PURE WHITE (الوضع الأبيض الصافي عالي التباين) */
+  html.theme-pureWhite {
+    --bg-main: #FFFFFF;
+    --bg-surface: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #F1F5F9;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --tan-container: #F1F5F9;
+    --tan-container-text: #1E293B;
+    --highlight-bg: #FEF3C7;
+    --highlight-text: #92400E;
+    color-scheme: light;
+  }
+
+  /* 2.3 THEME 3: DARK SLATE (الوضع الليلي المريح الهادئ) */
+  html.theme-darkSlate,
+  html.dark:not(.theme-pureBlack) {
+    --bg-main: #18221E;
+    --bg-surface: #212E29;
+    --bg-card: #283731;
+    --bg-card-hover: #31443C;
+    --text-main: #EEF3F0;
+    --text-muted: #A3B5AC;
+    --border-color: #384C43;
+    --tan-container: #2D3D36;
+    --tan-container-text: #DFCA8E;
+    --highlight-bg: #354740;
+    --highlight-text: #DFCA8E;
+    color-scheme: dark;
+  }
+
+  html.palette-gold.theme-darkSlate,
+  html.palette-gold.dark:not(.theme-pureBlack) {
+    --bg-main: #171512;
+    --bg-surface: #25211B;
+    --bg-card: #2C261F;
+    --border-color: #3B342B;
+    --highlight-bg: #342D24;
+  }
+
+  html.palette-navy.theme-darkSlate,
+  html.palette-navy.dark:not(.theme-pureBlack) {
+    --bg-main: #0B131F;
+    --bg-surface: #121E2F;
+    --bg-card: #17273D;
+    --border-color: #223755;
+    --highlight-bg: #1B2D46;
+  }
+
+  html.palette-modern.theme-darkSlate,
+  html.palette-modern.dark:not(.theme-pureBlack) {
+    --bg-main: #0F172A;
+    --bg-surface: #1E293B;
+    --bg-card: #243248;
+    --border-color: #334155;
+    --highlight-bg: #1E3A5F;
+  }
+
+  /* 2.4 THEME 4: PURE BLACK (وضع السواد التام لشاشات OLED) */
+  html.theme-pureBlack {
+    --bg-main: #000000;
+    --bg-surface: #0A0A0A;
+    --bg-card: #121212;
+    --bg-card-hover: #1A1A1A;
+    --text-main: #FFFFFF;
+    --text-muted: #8E8E93;
+    --border-color: #242426;
+    --tan-container: #171719;
+    --tan-container-text: #DFCA8E;
+    --highlight-bg: #221B0E;
+    --highlight-text: #DFCA8E;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-main);
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+}
+
+/* ========================================================
+   3. DYNAMIC PALETTE UTILITY CLASS OVERRIDES
+   ======================================================== */
+
+.bg-\[\#85622C\] {
+  background-color: var(--theme-primary) !important;
+}
+.border-\[\#85622C\] {
+  border-color: var(--theme-primary) !important;
+}
+.text-\[\#85622C\] {
+  color: var(--theme-primary) !important;
+}
+.accent-\[\#85622C\] {
+  accent-color: var(--theme-primary) !important;
+}
+
+.bg-\[\#6F4F1E\] {
+  background-color: var(--theme-primary-dark) !important;
+}
+.border-\[\#6F4F1E\] {
+  border-color: var(--theme-primary-dark) !important;
+}
+.text-\[\#6F4F1E\] {
+  color: var(--theme-primary-dark) !important;
+}
+
+.bg-\[\#9E783A\] {
+  background-color: var(--theme-primary-light) !important;
+}
+.text-\[\#9E783A\] {
+  color: var(--theme-primary-light) !important;
+}
+
+.bg-\[\#C59B4B\] {
+  background-color: var(--theme-accent) !important;
+}
+.border-\[\#C59B4B\] {
+  border-color: var(--theme-accent) !important;
+}
+.text-\[\#C59B4B\] {
+  color: var(--theme-accent) !important;
+}
+
+.text-\[\#DFCA8E\] {
+  color: var(--theme-accent-light) !important;
+}
+.border-\[\#DFCA8E\] {
+  border-color: var(--theme-accent-light) !important;
+}
+
+/* Header & Floating Bar Palettes in Dark/OLED */
+html.theme-pureBlack header {
+  background-color: #0D0D0D !important;
+  border-bottom-color: var(--theme-accent) !important;
+}
+html.theme-pureBlack nav {
+  background-color: #0A0A0A !important;
+  border-color: var(--theme-accent) !important;
+}
+
+html.theme-darkSlate.palette-emerald header,
+html.theme-darkSlate.palette-emerald nav {
+  background-color: #0A261E !important;
+  border-color: #123F32 !important;
+}
+
+html.theme-darkSlate.palette-navy header,
+html.theme-darkSlate.palette-navy nav {
+  background-color: #091629 !important;
+  border-color: #132B4F !important;
+}
+
+html.theme-darkSlate.palette-modern header,
+html.theme-darkSlate.palette-modern nav {
+  background-color: #0F172A !important;
+  border-color: #1E293B !important;
+}
+
+/* ========================================================
+   4. THEME BACKGROUND OVERRIDES FOR CARDS & SURFACES
+   ======================================================== */
+
+/* --- Pure White Overrides --- */
+html.theme-pureWhite body {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+html.theme-pureWhite aside,
+html.theme-pureWhite .bg-\[\#FAF8F2\],
+html.theme-pureWhite .bg-\[\#FAF6EE\],
+html.theme-pureWhite .bg-\[\#F6F0DF\],
+html.theme-pureWhite .bg-\[\#FAF6EA\],
+html.theme-pureWhite .bg-\[\#F7F2E2\] {
+  background-color: #FFFFFF !important;
+}
+
+html.theme-pureWhite .bg-\[\#E8DAB2\],
+html.theme-pureWhite .bg-\[\#DFD09E\] {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+html.theme-pureWhite .bg-\[\#F6EED8\],
+html.theme-pureWhite .bg-\[\#E5F0E3\] {
+  background-color: #F8FAFC !important;
+}
+
+html.theme-pureWhite .border-\[\#DDD1B4\],
+html.theme-pureWhite .border-\[\#DCD3B8\] {
+  border-color: #E2E8F0 !important;
+}
+
+html.theme-pureWhite .text-\[\#2A241A\],
+html.theme-pureWhite .text-\[\#242E28\] {
+  color: #0F172A !important;
+}
+
+html.theme-pureWhite .text-\[\#6F4F1E\],
+html.theme-pureWhite .text-\[\#3A5C3D\] {
+  color: #334155 !important;
+}
+
+/* --- Dark Slate Overrides --- */
+html.theme-darkSlate body,
+html.dark:not(.theme-pureBlack) body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+html.theme-darkSlate aside,
+html.dark:not(.theme-pureBlack) aside {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.theme-darkSlate .bg-\[\#FAF8F2\],
+html.theme-darkSlate .dark\:bg-\[\#25211B\],
+html.theme-darkSlate .dark\:bg-\[\#283731\],
+html.theme-darkSlate .dark\:bg-\[\#212E29\],
+html.theme-darkSlate .dark\:bg-\[\#2C261F\],
+html.theme-darkSlate .dark\:bg-\[\#1E1B16\] {
+  background-color: var(--bg-card) !important;
+}
+
+html.theme-darkSlate .bg-\[\#E8DAB2\],
+html.theme-darkSlate .dark\:bg-\[\#2E2820\],
+html.theme-darkSlate .dark\:bg-\[\#342D24\],
+html.theme-darkSlate .dark\:bg-\[\#2D3F37\] {
+  background-color: var(--bg-surface) !important;
+}
+
+html.theme-darkSlate .border-\[\#DDD1B4\],
+html.theme-darkSlate .dark\:border-\[\#3B342B\],
+html.theme-darkSlate .dark\:border-\[\#354941\] {
+  border-color: var(--border-color) !important;
+}
+
+html.theme-darkSlate .text-\[\#2A241A\],
+html.theme-darkSlate .dark\:text-\[\#F4EEDF\],
+html.theme-darkSlate .dark\:text-\[\#EFECE6\] {
+  color: var(--text-main) !important;
+}
+
+/* --- Pure Black Overrides (OLED) --- */
+html.theme-pureBlack body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.theme-pureBlack aside {
+  background-color: #050505 !important;
+  border-color: #242426 !important;
+}
+
+html.theme-pureBlack .bg-\[\#FAF8F2\],
+html.theme-pureBlack .dark\:bg-\[\#25211B\],
+html.theme-pureBlack .dark\:bg-\[\#283731\],
+html.theme-pureBlack .dark\:bg-\[\#212E29\],
+html.theme-pureBlack .dark\:bg-\[\#2C261F\],
+html.theme-pureBlack .dark\:bg-\[\#1E1B16\] {
+  background-color: #121212 !important;
+}
+
+html.theme-pureBlack .bg-\[\#E8DAB2\],
+html.theme-pureBlack .dark\:bg-\[\#2E2820\],
+html.theme-pureBlack .dark\:bg-\[\#342D24\],
+html.theme-pureBlack .dark\:bg-\[\#2D3F37\] {
+  background-color: #1A1A1A !important;
+}
+
+html.theme-pureBlack .bg-\[\#F6EED8\],
+html.theme-pureBlack .bg-\[\#E5F0E3\],
+html.theme-pureBlack .dark\:bg-\[\#342D24\] {
+  background-color: #1F190D !important;
+}
+
+html.theme-pureBlack .border-\[\#DDD1B4\],
+html.theme-pureBlack .dark\:border-\[\#3B342B\],
+html.theme-pureBlack .dark\:border-\[\#354941\] {
+  border-color: #242426 !important;
+}
+
+html.theme-pureBlack .text-\[\#2A241A\],
+html.theme-pureBlack .dark\:text-\[\#F4EEDF\],
+html.theme-pureBlack .dark\:text-\[\#EFECE6\] {
+  color: #FFFFFF !important;
+}
+
+/* ========================================================
+   5. QURANIC TYPOGRAPHY & AUTHENTIC FONTS
+   ======================================================== */
+@font-face {
+  font-family: 'KFGQPC Uthmanic';
+  src: url('/fonts/KFGQPC_HAFS.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-quran,
+.font-quran-kfgqpc {
+  font-family: 'KFGQPC Uthmanic', 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif;
+  font-feature-settings: "cv01", "cv02", "cv03", "ss01";
+}
+
+.font-quran-amiri {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-feature-settings: "cv01", "cv02", "cv03", "ss01";
+}
+
+.font-quran-scheherazade {
+  font-family: 'Scheherazade New', 'Traditional Arabic', serif;
+  font-feature-settings: "cv01", "cv02", "cv03", "ss01";
+}
+
+.font-quran-noto {
+  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+}
+
+/* 8-pointed Islamic Star Symbol Badge */
+.star-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 38px;
+  height: 38px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-ring, rgba(13, 59, 46, 0.25));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary, #0D3B2E);
+}
