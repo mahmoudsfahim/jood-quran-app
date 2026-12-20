@@ -1,5 +1,4 @@
 import React from 'react';
-import { ENGINE_ACCURACY_BENCHMARKS } from '../services/tajweedEngine';
 import {
   ShieldCheck,
   Award,
@@ -48,69 +47,11 @@ export const AboutView: React.FC = () => {
         </div>
       </div>
 
-      {/* Accuracy Benchmarks Table */}
-      <div className="p-5 sm:p-6 rounded-[24px] bg-[#FAF8F2] dark:bg-[#25211B] border border-[#DDD1B4] dark:border-[#3B342B] shadow-xs space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-[#85622C] dark:text-[#DFCA8E]" />
-            <h3 className="font-bold text-base text-[#2A241A] dark:text-[#F4EEDF]">
-              مقاييس دقة المحرك الصوتي في مجموعة الاختبار (Benchmark Metrics)
-            </h3>
-          </div>
-          <span className="text-[11px] text-gray-500 dark:text-gray-400 font-mono">
-            حد الثقة الأدنى: 0.85
-          </span>
-        </div>
-
-        <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-          تمت معايرة المحرك وتدريبه على مجموعات بيانات التلاوة المفتوحة (Quran Phonetic Script)، وتفصل الخوارزميات بدقة بين أخطاء الحروف (الأعلى دقة وموثوقية) وبين أحكام الصفات الدقيقة (كالغنة والترقيق) التي تتطلب انتباهاً صوتياً فائقاً:
-        </p>
-
-        {/* Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-right text-xs border border-[#DDD1B4] dark:border-[#3B342B] rounded-2xl overflow-hidden">
-            <thead className="bg-[#FAF6EE] dark:bg-[#1E1B16] text-[#2A241A] dark:text-[#F4EEDF] font-bold">
-              <tr>
-                <th className="p-3">حكم التجويد / الفئة</th>
-                <th className="p-3">العينات المفحوصة</th>
-                <th className="p-3">معدل الدقة (Accuracy)</th>
-                <th className="p-3">الدقة النوعية (Precision)</th>
-                <th className="p-3">مستوى الموثوقية</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#DDD1B4]/60 dark:divide-[#3B342B] text-gray-700 dark:text-gray-300">
-              {ENGINE_ACCURACY_BENCHMARKS.map((b, idx) => (
-                <tr key={idx} className="hover:bg-[#F6EED8]/40 dark:hover:bg-[#3B342B]/40 transition-colors">
-                  <td className="p-3 font-semibold text-[#2A241A] dark:text-[#F4EEDF]">
-                    {b.categoryArabic}
-                  </td>
-                  <td className="p-3 font-mono">{b.datasetSamples}</td>
-                  <td className="p-3 font-mono font-bold text-[#85622C] dark:text-[#DFCA8E]">
-                    {b.accuracyRate}%
-                  </td>
-                  <td className="p-3 font-mono">{b.precision}%</td>
-                  <td className="p-3">
-                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      b.confidenceType === 'عالية جدًا'
-                        ? 'bg-[#F6EED8] text-[#6F4F1E] dark:bg-[#3B342B] dark:text-[#DFCA8E]'
-                        : b.confidenceType === 'عالية'
-                        ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200'
-                        : 'bg-[#E8DAB2]/60 text-[#1E1910] dark:bg-[#483E31] dark:text-[#DFCA8E]'
-                    }`}>
-                      {b.confidenceType}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="p-3.5 rounded-[18px] bg-[#FAF6EE] dark:bg-[#1E1B16] border border-[#DDD1B4] dark:border-[#3B342B] text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-          <strong className="text-[#6F4F1E] dark:text-[#DFCA8E]">ضمان عدم الاختلاق:</strong> لا نستخدم نماذج التوليد اللغوي (LLMs) لإصدار أحكام صوتية، بل يعتمد المحرك على التحليل الطيفي والترددات الصوتية وقاعدة أحكام فقهية محققة. وأي موضع تنزل فيه درجة الثقة عن 0.85 يُعرض كـ «تعذر التقييم بدقة» مع حث المستخدم على الاستماع للمثال أو مراجعة معلم.
-        </div>
-      </div>
-
+      <section className="p-5 space-y-3 text-sm">
+        <h3 className="font-bold">حدود مراجعة التسميع</h3>
+        <p>نقارن كلمات التسجيل بالنص العثماني من Quran.com. قد يفوّت المحرك أخطاء أو يسمع كلمة مختلفة. لم تُقَس دقة تصحيح المتعلمين بعد، ولا تُقيَّم المخارج أو أحكام التجويد.</p>
+        <p>نموذج <a href="https://huggingface.co/mrmuminov/quran-fastconformer-ctc-ar">mrmuminov Quran FastConformer CTC</a> بنسخة ONNX المضغوطة، مشتق من <a href="https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0">NVIDIA FastConformer</a> بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </section>
       {/* Sources of Data & Text */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Quranic Text Source */}
@@ -149,7 +90,7 @@ export const AboutView: React.FC = () => {
           </h4>
         </div>
         <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-          تسجيلات تلاوتك لا تُرسل ولا تُخزن على أي خادم سحابي ولا تُستخدم في تدريب نماذج عامة. كل التقييم والحفظ يتم محليًا في متصفحك، ولديك خيار مسحها بالكامل في أي وقت بضغطة زر من صفحة التقدم.
+          يُرسل الصوت إلى خادم جود عند طلب التصحيح أو البحث، وأثناء التسجيل إذا فعّلت المتابعة المباشرة. يعالجه الخادم في الذاكرة دون حفظه. يُحفظ سجل المراجعات على جهازك.
         </p>
       </div>
     </div>

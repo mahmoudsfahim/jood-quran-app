@@ -1,8 +1,9 @@
 // Service Worker for «جود» Quran App (PWA)
-const CACHE_NAME = 'jood-quran-cache-v1';
+const CACHE_NAME = 'jood-quran-cache-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
+  "/jood-audio.js",
   '/manifest.json',
   '/favicon.svg',
   '/pwa-icon.svg',
@@ -25,7 +26,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith("jood-quran-cache-") && key !== CACHE_NAME) {
             console.log('[Jood SW] Removing old cache:', key);
             return caches.delete(key);
           }
@@ -40,11 +41,12 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   // Strategy 1: Cache-First for static fonts and local assets
   if (url.pathname.startsWith('/fonts/') || url.pathname.endsWith('.woff2') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.png')) {
     event.respondWith(
-      caches.match(event.request).then((cached) => {
+      caches.match(event.request, {ignoreVary:true}).then((cached) => {
         if (cached) return cached;
         return fetch(event.request).then((response) => {
           if (response && response.status === 200) {
@@ -69,7 +71,7 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() => {
-        return caches.match(event.request).then((cached) => {
+        return caches.match(event.request, {ignoreVary:true}).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
             return caches.match('/index.html');

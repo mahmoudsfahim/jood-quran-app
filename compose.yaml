@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      ALLOWED_ORIGINS: https://${JOOD_DOMAIN:?Set JOOD_DOMAIN},https://localhost
+    volumes:
+      - ./models:/models:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/v1/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+  web:
+    build:
+      context: .
+      target: web
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      JOOD_DOMAIN: ${JOOD_DOMAIN:?Set JOOD_DOMAIN}
+      NO_PROXY: "api,localhost,127.0.0.1"
+      no_proxy: "api,localhost,127.0.0.1"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - tls:/data
+    restart: unless-stopped
+volumes:
+  tls:

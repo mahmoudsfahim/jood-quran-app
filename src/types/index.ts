@@ -124,29 +124,14 @@ export interface TasmeeWordEvaluation {
 }
 
 export interface RecitationEvaluationResult {
-  id: string;
-  timestamp: string;
-  surahNumber: number;
-  ayahNumber: number;
-  surahName: string;
-  ayahText: string;
-  mode: 'beginner' | 'advanced';
-  tasmeeViewMode: TasmeeViewMode;
-  audioDurationSeconds: number;
-  overallScore: number; // 0 - 100
-  memorizationScore: number; // 0 - 100 صحة الحفظ والاستذكار
-  accuracyPronunciationScore: number; // صحة مخارج الحروف
-  accuracyTajweedScore: number; // أحكام التجويد والصفات
-  wordsEvaluation?: TasmeeWordEvaluation[];
-  memorizationNote: string;
-  spots: TajweedEvaluationSpot[];
-  uncertainSpotsCount: number;
-  confidenceThreshold: number;
-  engineName: string;
-  engineVersion: string;
-  isSimulatedEngine: boolean;
-  userAudioBlobUrl?: string;
-  riwayah: RiwayahName;
+  endSurah?: number; endAyah?: number; completed?: number;
+  timestamp: string
+  surahNumber: number
+  ayahNumber: number
+  audioDurationSeconds: number
+  matches: number
+  review: number
+  uncertain: number
 }
 
 export interface UserLearningGoal {
@@ -165,6 +150,7 @@ export interface Badge {
 }
 
 export interface UserProgressData {
+  reviewCards?: import("../recitation/practice").Card[];
   totalMinutesPracticed: number;
   completedAyahsCount: number;
   totalEvaluationsCount: number;

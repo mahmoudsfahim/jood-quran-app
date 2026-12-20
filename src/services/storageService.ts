@@ -1,7 +1,8 @@
 import { AppSettings, UserProgressData, RecitationEvaluationResult } from '../types';
 
 const SETTINGS_KEY = 'jawad_app_settings_v1';
-const PROGRESS_KEY = 'jawad_user_progress_v1';
+const PROGRESS_KEY = 'jawad_user_progress_v2';
+const LEGACY_KEY = 'jawad_user_progress_v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   palette: 'emerald',
@@ -57,18 +58,15 @@ export const INITIAL_BADGES = [
 ];
 
 export const DEFAULT_PROGRESS: UserProgressData = {
-  totalMinutesPracticed: 18,
-  completedAyahsCount: 14,
-  totalEvaluationsCount: 5,
-  spotsUnderReviewCount: 3,
-  masteredSpotsCount: 11,
+  totalMinutesPracticed: 0,
+  completedAyahsCount: 0,
+  totalEvaluationsCount: 0,
+  spotsUnderReviewCount: 0,
+  masteredSpotsCount: 0,
   lastPracticedSurah: 1,
   lastPracticedAyah: 1,
   history: [],
-  savedBookmarks: [
-    { surahNumber: 1, ayahNumber: 1, addedAt: new Date().toISOString() },
-    { surahNumber: 112, ayahNumber: 1, addedAt: new Date().toISOString() }
-  ],
+  savedBookmarks: [],
   goals: {
     dailyPracticeMinutes: 15,
     weeklyTargetDays: 5,
@@ -109,6 +107,11 @@ class StorageService {
       if (stored) {
         return { ...DEFAULT_PROGRESS, ...JSON.parse(stored) };
       }
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null')
+      if (legacy) {
+        const {savedBookmarks, goals, lastPracticedSurah, lastPracticedAyah} = {...DEFAULT_PROGRESS,...legacy}
+        return {...DEFAULT_PROGRESS, savedBookmarks, goals, lastPracticedSurah, lastPracticedAyah}
+      }
     } catch (e) {
       console.error('Failed to read progress from storage', e);
     }
@@ -123,7 +126,7 @@ class StorageService {
     }
   }
 
-  recordEvaluation(result: RecitationEvaluationResult): UserProgressData {
+  recordEvaluation(result: RecitationEvaluationResult, reviewCards: NonNullable<UserProgressData["reviewCards"]>): UserProgressData {
     const current = this.getProgress();
     const updatedHistory = [result, ...current.history].slice(0, 30); // Keep last 30
     
@@ -132,22 +135,16 @@ class StorageService {
       if (b.id === 'first_recitation' && !b.isEarned) {
         return { ...b, isEarned: true, earnedDate: new Date().toLocaleDateString('ar-SA') };
       }
-      if (b.id === 'fatihah_mastery' && result.surahNumber === 1 && result.overallScore >= 85 && !b.isEarned) {
-        return { ...b, isEarned: true, earnedDate: new Date().toLocaleDateString('ar-SA') };
-      }
       return b;
     });
-
-    const needsReview = result.spots.filter(s => s.status === 'needs_attention').length;
-    const correctCount = result.spots.filter(s => s.status === 'correct').length;
 
     const newProgress: UserProgressData = {
       ...current,
       totalEvaluationsCount: current.totalEvaluationsCount + 1,
       totalMinutesPracticed: current.totalMinutesPracticed + Math.ceil(result.audioDurationSeconds / 60),
-      completedAyahsCount: current.completedAyahsCount + 1,
-      spotsUnderReviewCount: Math.max(0, current.spotsUnderReviewCount + needsReview - 1),
-      masteredSpotsCount: current.masteredSpotsCount + correctCount,
+      completedAyahsCount: current.completedAyahsCount + (result.completed ?? 1),
+      reviewCards, spotsUnderReviewCount: reviewCards.length,
+      masteredSpotsCount: current.masteredSpotsCount + result.matches,
       lastPracticedSurah: result.surahNumber,
       lastPracticedAyah: result.ayahNumber,
       history: updatedHistory,
@@ -194,6 +191,7 @@ class StorageService {
     try {
       localStorage.removeItem(SETTINGS_KEY);
       localStorage.removeItem(PROGRESS_KEY);
+      localStorage.removeItem(LEGACY_KEY);
     } catch (e) {
       console.error('Failed to wipe data', e);
     }

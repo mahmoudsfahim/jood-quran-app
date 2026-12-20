@@ -73,7 +73,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             لوحة متابعة التعلّم والورد القرآني
           </h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            تابع دقائق التدريب، الآيات المراجعة، ومواضع التجويد التي أتقنتها بكل خصوصية
+            تابع دقائق التدريب، الآيات المراجعة، والكلمات المطابقة بكل خصوصية
           </p>
         </div>
 
@@ -109,7 +109,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <span className="block font-mono text-2xl font-bold text-[#85622C] dark:text-[#DFCA8E]">
             {progress.masteredSpotsCount}
           </span>
-          <span className="text-xs text-gray-500 dark:text-gray-400">مواضع أُتقنت</span>
+          <span className="text-xs text-gray-500 dark:text-gray-400">كلمات مطابقة</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-[22px] bg-[#FAF8F2] dark:bg-[#25211B] border border-[#DDD1B4] dark:border-[#3B342B] shadow-xs text-center">
@@ -274,7 +274,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           </h3>
         </div>
         <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-          جميع تسجيلاتك الصوتية ونتائج التقييم مخزنة محليًا داخل متصفحك فقط، ولا يتم إرسال أي تسجيلات لخوادم خارجية. يمكنك مسح كافة بياناتك وسجل تلاواتك بنقرة واحدة في أي وقت.
+          يُرسل الصوت إلى خادم جود عند طلب التصحيح أو البحث، وأثناء التسجيل إذا فعّلت المتابعة المباشرة. يعالجه الخادم في الذاكرة دون حفظه. يُحفظ سجل المراجعات على جهازك.
         </p>
 
         {showWipeConfirm ? (

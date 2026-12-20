@@ -46,3 +46,7 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+/models/
+
+/dist-server/

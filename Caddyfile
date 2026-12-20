@@ -1,0 +1,15 @@
+{$JOOD_DOMAIN} {
+  header Referrer-Policy "no-referrer"
+  handle /api/v1/* {
+    request_body {
+      max_size 24MB
+    }
+    reverse_proxy api:8787
+  }
+  handle {
+    root * /srv
+    rewrite /.well-known/assetlinks.json /assetlinks.json
+    encode gzip
+    file_server
+  }
+}
