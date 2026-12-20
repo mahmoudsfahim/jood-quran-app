@@ -49,7 +49,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ
           </h1>
           <p className="text-sm sm:text-base text-white/90 font-light leading-relaxed mb-6">
-            احفظ القرآن الكريم وسَمِّع عن ظهر قلب؛ يستمع إليك التطبيق ويصحح لك متانة الحفظ وصحة أحكام التجويد ومخارج الحروف مع أمثلة صوتية موثوقة لكبار القرّاء.
+            سمّع آية من حفظك وراجع الكلمات عبر خادم جود، واستمع لتلاوات كبار القراء.
           </p>
 
           {/* Quick Action Buttons */}
@@ -163,7 +163,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <span className="block text-lg font-bold text-[#85622C] dark:text-[#DFCA8E] font-mono">
                     {progress.masteredSpotsCount}
                   </span>
-                  <span className="text-[10px] text-[#6F4F1E] dark:text-gray-400">مواضع تجويد أُتقنت</span>
+                  <span className="text-[10px] text-[#6F4F1E] dark:text-gray-400">كلمات مطابقة</span>
                 </div>
               </div>
             </div>

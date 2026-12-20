@@ -238,7 +238,7 @@ export const SideDrawer: React.FC<SideDrawerProps> = ({
                   { id: 'home', label: 'الرئيسية ولوحة المتابعة', icon: Home },
                   { id: 'surahs', label: 'فهرس سور القرآن (114 سورة)', icon: List },
                   { id: 'mushaf', label: 'المصحف والاستماع المرتل', icon: BookOpen },
-                  { id: 'practice', label: 'استوديو التسميع والتجويد', icon: Mic, isFeatured: true },
+                  { id: 'practice', label: 'استوديو التسميع', icon: Mic, isFeatured: true },
                   { id: 'tajweed', label: 'مكتبة أحكام التجويد ومخارج الحروف', icon: GraduationCap },
                 ].map((item) => {
                   const Icon = item.icon;

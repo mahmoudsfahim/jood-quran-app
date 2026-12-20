@@ -36,7 +36,7 @@
 ## 🚀 التقنيات المستخدمة (Tech Stack)
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Canvas API, PWA Service Worker.
-- **Backend (AI Engine):** Python, FastAPI, Uvicorn, Acoustic Alignment AI.
+- **Jood API** — Node.js, ONNX Runtime Web, FastConformer CTC.
 - **Data:** AlQuran Cloud API, Quran Enc, King Fahd Complex Data.
 
 ---
@@ -50,22 +50,18 @@ npm run dev
 ```
 التطبيق سيعمل على الرابط: `http://localhost:5173/`
 
-### 2. تشغيل محرك الذكاء الاصطناعي (Backend):
-```bash
-cd backend
-pip install -r requirements.txt
-python -m uvicorn main:app --port 8000 --reload
-```
-الواجهة الخلفية ستعمل على الرابط: `http://127.0.0.1:8000`
+### 2. التسميع عبر خادم جود
 
----
+اتبع [دليل تجهيز الخادم والنشر](DEPLOY.md). يحتاج التصحيح إلى خادم جود، ولا يكفي نشر ملفات الواجهة وحدها. عند طلب المراجعة تُرسل التلاوة إلى الخادم لمعالجة الكلمات دون تقييم التجويد.
+
+راجع [طريقة الاختبار والمصادر وحدود التقييم](RECITATION.md).
 
 ## 📱 التشغيل على أندرويد وآيفون (Mobile Deployment)
 
 1. **كتطبيق ويب تقدمي (PWA):**
    - افتح الموقع من المتصفح في هاتفك (Safari أو Chrome).
    - اضغط "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).
-   - سيعمل التطبيق كأنه تطبيق هاتف أصلي بدون شريط متصفح وبدعم كامل للعمل بدون إنترنت.
+   - سيعمل التطبيق كأنه تطبيق هاتف أصلي بدون شريط متصفح ويحتاج التصحيح والبحث الصوتي إلى اتصال بالخادم.
 
 2. **كتطبيق أصلي Native عبر Capacitor (Google Play & App Store):**
    ```bash

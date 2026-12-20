@@ -1,0 +1,14 @@
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:4199:80"
+    environment:
+      JOOD_DOMAIN: ":80"
+    depends_on:
+      api:
+        condition: service_healthy
+  api:
+    environment:
+      ALLOWED_ORIGINS: http://127.0.0.1:4199
+    healthcheck:
+      interval: 3s

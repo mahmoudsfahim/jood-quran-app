@@ -235,7 +235,7 @@ export const TajweedRulesView: React.FC = () => {
                       {rule.title}
                     </h3>
                     <p className="text-xs text-[var(--theme-primary,#0D3B2E)] dark:text-[var(--theme-accent-light,#DFCA8E)] font-semibold mt-0.5">
-                      {rule.categoryNameAr} • موثوقية التقييم الآلي: {rule.confidenceReliability}
+                      {rule.categoryNameAr}
                     </p>
                   </div>
                 </div>
